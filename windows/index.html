@@ -672,8 +672,6 @@ go('home');
     lock(!isAdmin&&c.enabled===false,c.lockMsg);
     applyTabs();window.__applyRemoteFrames();
     if(VIEW==='home')renderHome();
-    var cr=document.getElementById('credit');
-    if(cr&&!isAdmin){cr.textContent='כל הזכויות שמורות לניתאי נוימן וקלוד'+(cfg?' · האפליקציה מנוהלת על ידי המורה':'')}
     if(isAdmin||!cfg)return;
     var seen=jget('school.remoteSeen',{});
     if(c.announce.id&&c.announce.text&&seen.ann!==c.announce.id){
