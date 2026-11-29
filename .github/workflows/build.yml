@@ -2,6 +2,9 @@ name: Build APK
 
 on:
   push:
+    paths-ignore:
+      - 'control/**'
+      - 'windows/**'
   workflow_dispatch:
 
 permissions:
@@ -33,17 +36,19 @@ jobs:
 
       - name: בניית ה-APK
         working-directory: src/maslul-android
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleUserDebug assembleAdminDebug --no-daemon --stacktrace
 
       - name: שמירת ה-APK להורדה
         uses: actions/upload-artifact@v4
         with:
           name: maslul-apk
-          path: src/maslul-android/app/build/outputs/apk/debug/app-debug.apk
+          path: src/maslul-android/app/build/outputs/apk/*/debug/*.apk
 
       - name: פרסום קישור הורדה לטלפון
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
           name: מסלול (גרסה ${{ github.run_number }})
-          files: src/maslul-android/app/build/outputs/apk/debug/app-debug.apk
+          files: |
+            src/maslul-android/app/build/outputs/apk/user/debug/app-user-debug.apk
+            src/maslul-android/app/build/outputs/apk/admin/debug/app-admin-debug.apk

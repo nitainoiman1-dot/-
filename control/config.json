@@ -1,0 +1,9 @@
+{
+  "rev": 1,
+  "enabled": true,
+  "lockMsg": "",
+  "announce": { "id": "", "text": "" },
+  "grant": { "id": "", "n": 0 },
+  "features": {},
+  "settings": { "challengeCount": 5, "ptsCorrect": 10, "perfectBonus": 20 }
+}
