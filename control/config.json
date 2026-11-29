@@ -1,9 +1,19 @@
 {
-  "rev": 1,
+  "rev": 2,
   "enabled": true,
   "lockMsg": "",
-  "announce": { "id": "", "text": "" },
-  "grant": { "id": "", "n": 0 },
+  "announce": {
+    "id": "t1795968981",
+    "text": "בדיקה מהמורה: אם אתה רואה את ההודעה הזאת, החיבור עובד! קיבלת 20 נקודות מתנה."
+  },
+  "grant": {
+    "id": "g1795968981",
+    "n": 20
+  },
   "features": {},
-  "settings": { "challengeCount": 5, "ptsCorrect": 10, "perfectBonus": 20 }
+  "settings": {
+    "challengeCount": 5,
+    "ptsCorrect": 10,
+    "perfectBonus": 20
+  }
 }
